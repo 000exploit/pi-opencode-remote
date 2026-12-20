@@ -1,0 +1,65 @@
+{
+  "name": "pi-opencode-remote",
+  "version": "1.0.0",
+  "description": "Pi extension that exposes the running Pi session through the OpenCode v2 HTTP/SSE API so the unmodified OpenCode Mobile app can pair with it over LAN or OpenTunnel.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi",
+    "opencode",
+    "opencode-mobile",
+    "remote",
+    "sse"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@earendil-works/pi-mcp": "^1.8.0",
+    "@lydell/node-pty": "^1.2.0-beta.19",
+    "@opentunnel/client": "^0.7.0",
+    "effect": "^4.0.0",
+    "proper-lockfile": "^4.1.2",
+    "qrcode-terminal": "^0.12.0",
+    "typebox": "^1.3.27",
+    "undici": "^8.0.0",
+    "ws": "^8.23.4"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "^26.0.0",
+    "@types/proper-lockfile": "^4.1.4",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
